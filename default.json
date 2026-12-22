@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "SM-Forge shared preset (runbook 09). Repos use: { \"extends\": [\"local>SM-Forge/renovate-config\"] }",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests", "docker:pinDigests", ":semanticCommitsDisabled"],
+  "schedule": ["before 6am on monday"],
+  "timezone": "Europe/Paris",
+  "prConcurrentLimit": 5,
+  "packageRules": [
+    { "description": "One PR for all minor/patch updates", "matchUpdateTypes": ["minor", "patch", "pin", "digest"], "groupName": "minor and patch" },
+    { "description": "Dev tooling patches merge themselves", "matchDepTypes": ["devDependencies"], "matchUpdateTypes": ["patch"], "automerge": true }
+  ]
+}
